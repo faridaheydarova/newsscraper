@@ -2,8 +2,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 from bs4 import BeautifulSoup
-
-from .lent_az import clean, extract_text, fetch, parse_description
+from .base import clean, extract_text, fetch, parse_description
 
 SOURCE_NAME = "Qafqazinfo"
 SOURCE_URL = "https://qafqazinfo.az"
