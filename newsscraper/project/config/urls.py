@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from news.views import SearchView
 
 urlpatterns = [
+    path('api/search/', SearchView.as_view()),
     path('admin/', admin.site.urls),
 ]
