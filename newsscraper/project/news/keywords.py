@@ -40,6 +40,28 @@ LANGUAGES = {
         "prefixes": ("و", "ف", "ب", "ل", "ک", "ال", "لل"),
         "suffixes": ("ات", "ون", "ین", "ان", "ه", "ها", "هم", "هن", "کم", "نا", "ی"),
     },
+    "ru": {
+        "prefixes": (),
+        "suffixes": (
+            "а", "я", "ы", "и", "е", "у", "ю", "ом", "ем", "ам", "ям", "ах", "ях",
+            "ами", "ями", "ов", "ев", "ей", "ой", "ий", "ый", "ая", "ую", "ых", "их",
+        ),
+    },
+    "tr": {
+        "prefixes": (),
+        "suffixes": (
+            "lar", "ler", "da", "de", "ta", "te", "dan", "den", "tan", "ten",
+            "in", "un", "nin", "nun", "a", "e", "ya", "ye", "i", "u",
+            "li", "lu", "siz", "sız", "ki", "dir", "dur", "tir", "tur",
+        ),
+    },
+    "en": {
+        "prefixes": (),
+        "suffixes": (
+            "s", "es", "ed", "ing", "er", "ers", "ly", "ion", "ions",
+            "ment", "ments", "ness", "able", "al", "ist", "ism",
+        ),
+    },
 }
 for rules in LANGUAGES.values():
     rules["prefixes"] = tuple(fold(p) for p in rules["prefixes"])

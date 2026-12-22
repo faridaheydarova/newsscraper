@@ -1,6 +1,13 @@
 from django.db import models
 
-LANGUAGE_CHOICES = [("az", "Azərbaycan"), ("fa", "Fars"), ("ar", "Ərəb")]
+LANGUAGE_CHOICES = [
+    ("az", "Azərbaycan"),
+    ("fa", "Fars"),
+    ("ar", "Ərəb"),
+    ("ru", "Rus"),
+    ("tr", "Türk"),
+    ("en", "İngilis"),
+]
 
 
 class Source(models.Model):
@@ -85,3 +92,24 @@ class Combination(models.Model):
 
     def __str__(self):
         return f"{self.keyword.word} - {self.news_id}"
+
+
+class OutboxEvent(models.Model):
+    STATUS_CHOICES = [
+        ("pending", "Gözləyir"),
+        ("sent", "Göndərilib"),
+        ("failed", "Uğursuz"),
+    ]
+    event_type = models.CharField(max_length=50)
+    payload = models.JSONField()
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="pending", db_index=True)
+    attempts = models.PositiveIntegerField(default=0)
+    last_error = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.event_type} ({self.status})"

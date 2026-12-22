@@ -138,6 +138,14 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": 15 * 60,
         "args": ("qafqazinfo",),
     },
+    "dispatch-outbox": {
+    "task": "news.tasks.dispatch_outbox",
+    "schedule": 60.0,
+},
+"dispatch-outbox": {
+    "task": "news.tasks.dispatch_outbox",
+    "schedule": 60.0,
+},
 }
 
 
